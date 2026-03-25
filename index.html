@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conference Ticket Generator</title>
+  <link rel="icon" href="./assets/images/favicon-32x32.png" />
+  <link rel="stylesheet" href="./css/all.min.css" />
+  <link rel="stylesheet" href="./css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@75..125,200..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===================== FORM PAGE ===================== -->
+
+  <main id="form-page" class="page">
+    <header class="logo">
+      <img src="./assets/images/logo-full.svg" alt="" />
+    </header>
+
+    <div class="form-container">
+      <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+      <p class="subtitle">
+        Secure your spot at next year's biggest coding conference.
+      </p>
+
+      <!-- Upload Section -->
+      <div class="field-group">
+        <label class="field-label">Upload Avatar</label>
+        <label for="avatar-input" class="upload-zone" id="upload-zone">
+          <div class="upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F57261" stroke-width="2">
+              <polyline points="16 16 12 12 8 16"></polyline>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            </svg>
+          </div>
+          <!-- 
+            هنا هيتغير الـ content لما المستخدم يختار صورة
+            id="upload-label-text" → JS هيغير النص ده
+          -->
+          <p id="upload-label-text">Drag and drop or click to upload</p>
+          <!-- 
+            preview-img مخفية في الأول، هتظهر لما المستخدم يختار صورة
+            FileReader API هيحول الصورة لـ base64 ويحطها في الـ src
+          -->
+          <img id="preview-img" src="" alt="Avatar preview" class="preview-img hidden" />
+        </label>
+
+        <!-- الـ input الحقيقي مخفي → بس الـ label بتشتغل بدله -->
+        <input type="file" id="avatar-input" accept="image/jpeg, image/png" class="hidden-input" />
+
+        <div class="field-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Upload your photo (JPG or PNG, max size: 500KB).</span>
+        </div>
+        <!-- رسالة الخطأ للصورة → مخفية في الأول -->
+        <p class="error-msg hidden" id="avatar-error"></p>
+      </div>
+
+      <!-- Full Name -->
+      <div class="field-group">
+        <label class="field-label" for="name">Full Name</label>
+        <input type="text" id="name" class="text-input" placeholder="Full Name" />
+        <p class="error-msg hidden" id="name-error">Full name is required.</p>
+      </div>
+
+      <!-- Email -->
+      <div class="field-group">
+        <label class="field-label" for="email">Email Address</label>
+        <input type="email" id="email" class="text-input" placeholder="example@email.com" />
+        <p class="error-msg hidden" id="email-error">
+          Please enter a valid email address.
+        </p>
+      </div>
+
+      <!-- GitHub -->
+      <div class="field-group">
+        <label class="field-label" for="github">GitHub Username</label>
+        <input type="text" id="github" class="text-input" placeholder="@yourusername" />
+        <p class="error-msg hidden" id="github-error">
+          GitHub username is required.
+        </p>
+      </div>
+
+      <button id="generate-btn" class="generate-btn">
+        Generate My Ticket
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== TICKET PAGE ===================== -->
+  <main id="ticket-page" class="page hidden">
+    <header class="logo">
+      <img src="./assets/images/logo-full.svg" alt="" />
+    </header>
+
+    <div class="ticket-container">
+      <!-- 
+        id="ticket-name" و id="ticket-email" و id="ticket-github"
+        → JS هيحط فيهم القيم اللي المستخدم كتبها في الـ form
+      -->
+      <h1 class="congrats-title">
+        Congrats,
+        <span id="ticket-name-heading" class="accent">User</span>!<br />
+        Your ticket is ready.
+      </h1>
+      <p class="congrats-subtitle">
+        We've emailed your ticket to
+        <span id="ticket-email-display" class="accent">user@email.com</span>
+        and will send updates in the run up to the event.
+      </p>
+
+
+      <div class="ticket-card">
+        <img class="teckit-shcem" src="./assets/images/pattern-ticket.svg" alt="">
+        <div class="ticket-left d-flex align-items-center">
+          <div class="ticket-header">
+            <img src="./assets/images/logo-full.svg" alt="" />
+            <div>
+              <div class="ticket-date">Jan 31, 2025 / Austin, TX</div>
+            </div>
+          </div>
+          <div class="ticket-user">
+            <!-- 
+              id="ticket-avatar" → JS هيحط فيه الصورة اللي المستخدم رفعها
+              لو مرفعش صورة هيبقى في default initials
+            -->
+            <div class="ticket-avatar-wrap">
+              <img id="ticket-avatar" src="" alt="Avatar" class="ticket-avatar hidden" />
+              <div id="ticket-initials" class="ticket-initials">?</div>
+            </div>
+            <div class="ticket-user-info">
+              <div id="ticket-name" class="ticket-full-name">User Name</div>
+              <div id="ticket-github" class="ticket-github">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                <span id="ticket-github-text">@username</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <!-- 
+            id="ticket-number" → JS هيولد رقم عشوائي ويحطه هنا
+            Math.random() × 99999 → عشان يطلع رقم بين 1 و 99999
+          -->
+          <span id="ticket-number" class="ticket-num">#01609</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+
+</html>
